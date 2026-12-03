@@ -1,0 +1,48 @@
+
+### Listar famílias
+GET http://localhost:3000/api/familias
+
+### Cadastrar uma nova família
+POST http://localhost:3000/api/familias
+Content-Type: application/json
+
+{
+  "nome": "Família Teste",
+  "endereco": "Rua dos Ipês, 100 - Centro",
+  "telefone": "(12) 99999-0000",
+  "data_cadastro": "2026-12-03"
+}
+
+
+
+### Listar alimentos
+GET http://localhost:3000/api/alimentos
+
+### Cadastrar alimento
+POST http://localhost:3000/api/alimentos
+Content-Type: application/json
+
+{
+  "nome": "Leite",
+  "categoria": "Laticínios",
+  "quantidade": 30,
+  "unidade": "litros"
+}
+
+### Atualizar alimento
+PUT http://localhost:3000/api/alimentos/1
+Content-Type: application/json
+
+{
+  "nome": "Arroz",
+  "categoria": "Grãos",
+  "quantidade": 120,
+  "unidade": "kg"
+}
+
+### Excluir alimento
+DELETE http://localhost:3000/api/alimentos/7
+
+
+### Listar alimentos
+GET http://localhost:3000/api/alimentos

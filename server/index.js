@@ -1,13 +1,15 @@
 import "dotenv/config";
 import express from "express";
 import pool from "./db.js";
+import familiasRoutes from "./routes/familias.js";
+import alimentosRoutes from "./routes/alimentos.js";
 
 const app = express();
 const PORT = 3000;
 
 app.use(express.json());
 
-// Rota para verificar se a API está funcionando
+// Verificar funcionamento da API e conexão com o banco
 app.get("/api/health", async (req, res) => {
   try {
     await pool.query("SELECT 1");
@@ -26,6 +28,10 @@ app.get("/api/health", async (req, res) => {
     });
   }
 });
+
+// Rotas de famílias e alimentos
+app.use("/api/familias", familiasRoutes);
+app.use("/api/alimentos", alimentosRoutes);
 
 app.listen(PORT, () => {
   console.log(`API disponível em http://localhost:${PORT}`);
