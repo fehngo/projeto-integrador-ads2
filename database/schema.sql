@@ -5,6 +5,15 @@ CREATE DATABASE IF NOT EXISTS mesa_solidaria
 
 USE mesa_solidaria;
 
+-- 0. Usuários do sistema
+CREATE TABLE usuario (
+    id_usuario INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL,
+    email VARCHAR(100) NOT NULL UNIQUE,
+    senha_hash CHAR(60) NOT NULL,
+    criado_em TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
 -- 1. Cadastro de famílias beneficiárias
 CREATE TABLE familia (
     id_familia INT AUTO_INCREMENT PRIMARY KEY,

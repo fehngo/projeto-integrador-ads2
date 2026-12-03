@@ -25,3 +25,13 @@ INSERT INTO recebimento (id_alimento, data_recebimento, quantidade) VALUES
 (4, '2026-12-02', 40),
 (5, '2026-12-02', 50),
 (6, '2026-12-03', 30);
+
+-- Usuário de demonstração
+-- E-mail: voluntario@exemplo.com
+-- Senha: conectadoa123
+INSERT INTO usuario (nome, email, senha_hash) VALUES
+(
+    'Voluntário Demo',
+    'voluntario@exemplo.com',
+    '$2b$10$r5Ns9sSKwAacnkdLuB6lXuV/ICRnqwAOIZnNsqcfiBtn85LDEuTMy'
+);

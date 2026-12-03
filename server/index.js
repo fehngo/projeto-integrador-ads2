@@ -1,17 +1,26 @@
 import "dotenv/config";
 import express from "express";
 import pool from "./db.js";
+
+import auth, { autenticar } from "./auth.js";
+
 import familiasRoutes from "./routes/familias.js";
 import alimentosRoutes from "./routes/alimentos.js";
 import recebimentosRoutes from "./routes/recebimentos.js";
 import entregasRoutes from "./routes/entregas.js";
+
+// Verificar se o segredo JWT está configurado
+if (!process.env.JWT_SECRET) {
+  console.error("Defina JWT_SECRET no arquivo .env");
+  process.exit(1);
+}
 
 const app = express();
 const PORT = 3000;
 
 app.use(express.json());
 
-// Verificar funcionamento da API e conexão com o banco
+// Rota pública: verificar funcionamento da API
 app.get("/api/health", async (req, res) => {
   try {
     await pool.query("SELECT 1");
@@ -31,7 +40,13 @@ app.get("/api/health", async (req, res) => {
   }
 });
 
-// Rotas de famílias e alimentos
+// Rota pública: autenticação
+app.use("/api/auth", auth);
+
+// A partir daqui, todas as rotas exigem token JWT
+app.use("/api", autenticar);
+
+// Rotas protegidas
 app.use("/api/familias", familiasRoutes);
 app.use("/api/alimentos", alimentosRoutes);
 app.use("/api/recebimentos", recebimentosRoutes);
