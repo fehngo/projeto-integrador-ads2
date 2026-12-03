@@ -46,3 +46,51 @@ DELETE http://localhost:3000/api/alimentos/7
 
 ### Listar alimentos
 GET http://localhost:3000/api/alimentos
+
+
+
+### Registrar recebimento de doação
+POST http://localhost:3000/api/recebimentos
+Content-Type: application/json
+
+{
+  "id_alimento": 1,
+  "data_recebimento": "2026-12-03",
+  "quantidade": 25
+}
+
+### Consultar recebimentos
+GET http://localhost:3000/api/recebimentos
+
+### Conferir estoque atualizado
+GET http://localhost:3000/api/alimentos
+
+
+
+### Registrar entrega de cesta básica
+POST http://localhost:3000/api/entregas
+Content-Type: application/json
+
+{
+  "id_familia": 1,
+  "data_entrega": "2026-12-03",
+  "observacao": "Entrega de cesta básica",
+  "itens": [
+    {
+      "id_alimento": 1,
+      "quantidade": 5
+    }
+  ]
+}
+
+### Consultar entregas
+GET http://localhost:3000/api/entregas
+
+### Conferir estoque após entrega
+GET http://localhost:3000/api/alimentos
+
+### Consultar histórico de entregas da família
+GET http://localhost:3000/api/entregas/familia/1
+
+### Consultar histórico da família 2
+GET http://localhost:3000/api/entregas/familia/2
