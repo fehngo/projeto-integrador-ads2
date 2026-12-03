@@ -30,14 +30,14 @@ Content-Type: application/json
 }
 
 ### Atualizar alimento
-PUT http://localhost:3000/api/alimentos/1
+PUT http://localhost:3000/api/alimentos/7
 Content-Type: application/json
 
 {
-  "nome": "Arroz",
-  "categoria": "Grãos",
-  "quantidade": 120,
-  "unidade": "kg"
+  "nome": "Leite",
+  "categoria": "Laticínios",
+  "quantidade": 45,
+  "unidade": "litros"
 }
 
 ### Excluir alimento

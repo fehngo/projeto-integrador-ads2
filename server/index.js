@@ -3,6 +3,7 @@ import express from "express";
 import pool from "./db.js";
 import familiasRoutes from "./routes/familias.js";
 import alimentosRoutes from "./routes/alimentos.js";
+import recebimentosRoutes from "./routes/recebimentos.js";
 
 const app = express();
 const PORT = 3000;
@@ -32,6 +33,7 @@ app.get("/api/health", async (req, res) => {
 // Rotas de famílias e alimentos
 app.use("/api/familias", familiasRoutes);
 app.use("/api/alimentos", alimentosRoutes);
+app.use("/api/recebimentos", recebimentosRoutes);
 
 app.listen(PORT, () => {
   console.log(`API disponível em http://localhost:${PORT}`);
