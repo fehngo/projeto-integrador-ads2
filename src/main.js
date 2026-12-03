@@ -1,6 +1,6 @@
 import "./style.css";
-
-const API = "/api";
+import { requisicao, lerToken, lerUsuario, sair } from "./api.js";
+import { renderizarLogin } from "./pages/login.js";
 
 const paginas = {
   inicio: "Visão geral",
@@ -27,24 +27,6 @@ function escapar(valor = "") {
         "'": "&#039;",
       })[caractere],
   );
-}
-
-async function requisicao(caminho, opcoes = {}) {
-  const resposta = await fetch(`${API}${caminho}`, {
-    ...opcoes,
-    headers: {
-      "Content-Type": "application/json",
-      ...opcoes.headers,
-    },
-  });
-
-  const dados = await resposta.json().catch(() => ({}));
-
-  if (!resposta.ok) {
-    throw new Error(dados.erro || dados.mensagem || "Não foi possível concluir a operação.");
-  }
-
-  return dados;
 }
 
 function dataHoje() {
@@ -110,7 +92,10 @@ function layout(conteudo) {
           <span class="breadcrumb">Mesa Solidária / ${paginas[paginaAtual]}</span>
           <div class="usuario">
             <div class="avatar">MS</div>
-            <span>Usuário</span>
+            <span>${escapar(lerUsuario())}</span>
+            <button class="botao secundario" id="botao-sair" type="button">
+              Sair
+            </button>
           </div>
         </header>
 
@@ -197,7 +182,7 @@ async function carregarInicio() {
 
   try {
     [familias, alimentos] = await Promise.all([requisicao("/familias"), requisicao("/alimentos")]);
-  } catch (erro) {
+  } catch {
     // A página inicial continua disponível mesmo se a API estiver offline.
   }
 
@@ -517,6 +502,15 @@ async function renderizar() {
   }
 }
 
+// Inicialização com autenticação
+async function iniciar() {
+  if (!lerToken()) {
+    renderizarLogin(app, iniciar);
+    return;
+  }
+
+  await renderizar();
+}
 function preencherDatas() {
   document.querySelectorAll('input[type="date"]').forEach((input) => {
     if (!input.value) input.value = dataHoje();
@@ -524,6 +518,12 @@ function preencherDatas() {
 }
 
 document.addEventListener("click", async (evento) => {
+  if (evento.target.closest("#botao-sair")) {
+    sair();
+    paginaAtual = "inicio";
+    await iniciar();
+    return;
+  }
   const navegacao = evento.target.closest("[data-pagina], [data-ir]");
   if (navegacao) {
     paginaAtual = navegacao.dataset.pagina || navegacao.dataset.ir;
@@ -663,4 +663,4 @@ document.addEventListener("submit", async (evento) => {
   }
 });
 
-renderizar();
+void iniciar();

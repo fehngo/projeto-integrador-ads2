@@ -562,3 +562,83 @@ tbody tr:hover {
     padding: 17px;
   }
 }
+
+/* ========================================
+   TELA DE LOGIN
+======================================== */
+
+.login-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 20px;
+  background: #f3f5f8;
+}
+
+.login-painel {
+  width: 100%;
+  max-width: 420px;
+  padding: 38px;
+  background: #fff;
+  border: 1px solid #e0e6ee;
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(23, 45, 80, 0.08);
+  text-align: center;
+}
+
+.login-painel .logo-icon {
+  width: 55px;
+  height: 55px;
+  margin: 0 auto 20px;
+  font-size: 20px;
+}
+
+.login-painel h1 {
+  margin: 0 0 10px;
+  color: #172d50;
+  font-size: 25px;
+}
+
+.login-painel > p {
+  margin: 0 0 28px;
+  color: #718096;
+  font-size: 13px;
+}
+
+.login-painel .formulario {
+  text-align: left;
+  gap: 18px;
+}
+
+.login-painel .campo span {
+  font-size: 13px;
+}
+
+.login-painel .campo input {
+  min-height: 46px;
+}
+
+.login-painel .botao {
+  width: 100%;
+  min-height: 45px;
+  margin-top: 5px;
+}
+
+.login-painel .login-rodape {
+  margin: 25px 0 0;
+  padding-top: 18px;
+  border-top: 1px solid #e9edf3;
+  color: #8a96a8;
+  font-size: 11px;
+}
+
+#erro-login:empty {
+  display: none;
+}
+
+@media (max-width: 480px) {
+  .login-painel {
+    padding: 28px 22px;
+  }
+}
